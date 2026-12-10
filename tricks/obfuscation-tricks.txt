@@ -410,5 +410,22 @@ int main(void)
         return 0;
 }
 
-42)
+42) misleading integer comparisons
 	0x80000000 == -0x80000000 is true
+
+43) misspell default in switch statement so the default case is never executed:
+
+void tricky_default(const int x)
+{
+        switch (x) {
+        case 0:
+                printf("zero\n");
+                break;
+        case 1:
+                printf("one\n");
+                break;
+        defualt:
+                printf("everthing else\n");
+                break;
+        }
+}
